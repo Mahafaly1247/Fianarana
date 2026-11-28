@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, exam target, points, and app settings stored per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "name": { "type": "string", "description": "Optional display first name." },
+        "examName": { "type": "string", "description": "Target exam label (e.g., BEPC, Bac)." },
+        "examDateIso": { "type": "string", "description": "Target exam ISO date (yyyy-MM-dd) or empty." },
+        "weeklyGoalHours": { "type": "number", "description": "Target weekly study hours (0-168)." },
+        "snoozeMinutes": { "type": "integer", "description": "Default alarm snooze duration in minutes." },
+        "keepScreenOn": { "type": "boolean", "description": "Keep screen awake during study sessions." },
+        "points": { "type": "integer", "description": "Accumulated study reward points." },
+        "sampleBannerVisible": { "type": "boolean", "description": "Whether the starter sample banner is shown." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "name",
+        "examName",
+        "examDateIso",
+        "weeklyGoalHours",
+        "snoozeMinutes",
+        "keepScreenOn",
+        "points",
+        "sampleBannerVisible",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Study subject metadata and color index.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Subject display name." },
+        "colorIndex": { "type": "integer", "description": "Palette color index." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "name", "colorIndex", "createdAt", "updatedAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "Revision sheet (fiche) authored by the user with optional cached AI study aids.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Note title." },
+        "subjectName": { "type": "string", "description": "Subject name." },
+        "body": { "type": "string", "description": "Note content body." },
+        "exampleNote": { "type": "boolean", "description": "Whether this note is a starter example." },
+        "clientCreatedMillis": { "type": "integer", "description": "Client creation epoch millis for stable sorting." },
+        "cachedSummary": { "type": "string", "description": "Optional cached Gemini summary." },
+        "cachedSimpleExplanation": { "type": "string", "description": "Optional cached simple explanation." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "subjectName", "body", "exampleNote", "clientCreatedMillis", "createdAt", "updatedAt"]
+    },
+    "FlashcardDeck": {
+      "title": "FlashcardDeck",
+      "description": "Collection of flashcards linked optionally to a note.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Deck title." },
+        "noteId": { "type": "string", "description": "Source note ID or empty." },
+        "exampleDeck": { "type": "boolean", "description": "Whether this deck is a starter example." },
+        "clientCreatedMillis": { "type": "integer", "description": "Client creation epoch millis." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "noteId", "exampleDeck", "clientCreatedMillis", "createdAt", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Individual flashcard belonging to a parent FlashcardDeck.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Denormalized owner Firebase Auth UID." },
+        "deckId": { "type": "string", "description": "Parent deck ID." },
+        "question": { "type": "string", "description": "Front question text." },
+        "answer": { "type": "string", "description": "Back answer text." },
+        "known": { "type": "boolean", "description": "Mastery toggle." },
+        "sortOrder": { "type": "integer", "description": "Display order inside deck." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "deckId", "question", "answer", "known", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ScheduleSlot": {
+      "title": "ScheduleSlot",
+      "description": "Weekly recurring timetable slot for classes or revision.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "dayOfWeek": { "type": "integer", "description": "ISO day of week 1..7." },
+        "startTime": { "type": "string", "description": "HH:mm start time." },
+        "endTime": { "type": "string", "description": "HH:mm end time." },
+        "subjectId": { "type": "string", "description": "Associated subject ID." },
+        "kind": { "type": "string", "enum": ["cours", "revision"], "description": "Slot kind." },
+        "place": { "type": "string", "description": "Optional classroom or location." },
+        "alarmLeadMinutes": { "type": "integer", "description": "Optional reminder lead minutes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "dayOfWeek", "startTime", "endTime", "subjectId", "kind", "place", "createdAt", "updatedAt"]
+    },
+    "SlotCompletion": {
+      "title": "SlotCompletion",
+      "description": "Completion record for a weekly timetable slot on a specific date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "completionKey": { "type": "string", "description": "Composite key slotId@yyyy-MM-dd." },
+        "completedAtMillis": { "type": "integer", "description": "Client epoch millis." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "completionKey", "completedAtMillis", "createdAt"]
+    },
+    "AgendaItem": {
+      "title": "AgendaItem",
+      "description": "Dated homework, exam, or task item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "dateIso": { "type": "string", "description": "ISO date yyyy-MM-dd." },
+        "timeStr": { "type": "string", "description": "HH:mm or empty." },
+        "title": { "type": "string", "description": "Item title." },
+        "subjectId": { "type": "string", "description": "Subject ID or empty." },
+        "type": { "type": "string", "enum": ["devoir", "examen", "tache"], "description": "Agenda item category." },
+        "done": { "type": "boolean", "description": "Completion flag." },
+        "alarmLeadMinutes": { "type": "integer", "description": "Optional reminder lead minutes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "dateIso", "timeStr", "title", "subjectId", "type", "done", "createdAt", "updatedAt"]
+    },
+    "Alarm": {
+      "title": "Alarm",
+      "description": "Recurring wake-up or study alarm.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "label": { "type": "string", "description": "Alarm label." },
+        "timeStr": { "type": "string", "description": "HH:mm alarm time." },
+        "daysCsv": { "type": "string", "description": "Comma-separated days 1..7." },
+        "enabled": { "type": "boolean", "description": "Whether alarm is active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "label", "timeStr", "daysCsv", "enabled", "createdAt", "updatedAt"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Saved quiz score and question list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Quiz title." },
+        "score": { "type": "integer", "description": "Achieved score." },
+        "total": { "type": "integer", "description": "Total question count." },
+        "dateMillis": { "type": "integer", "description": "Client completion epoch millis." },
+        "questions": { "type": "array", "description": "Bounded list of native question maps." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "score", "total", "dateMillis", "questions", "createdAt"]
+    },
+    "StudyDay": {
+      "title": "StudyDay",
+      "description": "Recorded study streak calendar day.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "dateIso": { "type": "string", "description": "ISO date yyyy-MM-dd." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "dateIso", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Tutor conversation message between student and Gemini/offline engine.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "role": { "type": "string", "enum": ["user", "model"], "description": "Message author role." },
+        "content": { "type": "string", "description": "Message markdown/plain content." },
+        "offlineResponse": { "type": "boolean", "description": "True when generated offline." },
+        "timestampMillis": { "type": "integer", "description": "Client epoch millis." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "role", "content", "offlineResponse", "timestampMillis", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and study configuration document."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "User's study subjects."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "User's revision sheets (fiches)."
+    },
+    "/users/{userId}/decks/{deckId}": {
+      "schema": { "$ref": "#/entities/FlashcardDeck" },
+      "description": "User's flashcard decks."
+    },
+    "/users/{userId}/decks/{deckId}/cards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Flashcards inside a user's deck."
+    },
+    "/users/{userId}/scheduleSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/ScheduleSlot" },
+      "description": "User's weekly timetable slots."
+    },
+    "/users/{userId}/slotCompletions/{completionId}": {
+      "schema": { "$ref": "#/entities/SlotCompletion" },
+      "description": "User's slot completion logs."
+    },
+    "/users/{userId}/agendaItems/{itemId}": {
+      "schema": { "$ref": "#/entities/AgendaItem" },
+      "description": "User's dated agenda tasks, homework, and exams."
+    },
+    "/users/{userId}/alarms/{alarmId}": {
+      "schema": { "$ref": "#/entities/Alarm" },
+      "description": "User's recurring alarms."
+    },
+    "/users/{userId}/quizResults/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "User's completed quiz history."
+    },
+    "/users/{userId}/studyDays/{dateIso}": {
+      "schema": { "$ref": "#/entities/StudyDay" },
+      "description": "User's recorded study days for streak calculation."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User's tutor conversation history."
+    }
+  }
+}

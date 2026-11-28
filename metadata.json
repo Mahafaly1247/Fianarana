@@ -1,0 +1,6 @@
+{
+  "name": "Fianarana",
+  "description": "Carnet de révision hors ligne et tuteur Gemini pour élèves (fiches, cartes mémoire, quiz, emploi du temps, agenda et réveils).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

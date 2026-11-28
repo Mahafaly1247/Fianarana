@@ -1,0 +1,840 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fianarana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Mise en page : une colonne mobile (max 640px), barre d'onglets fixée en bas, feuilles plein écran pour lire, écrire et réviser. */
+:root{
+  --bg:#F2F6F8; --surface:#FFFFFF; --surface-2:#E7EEF2; --fg:#12202A; --muted:#566774; --line:#D3DFE5;
+  --accent:#0B7A85; --accent-ink:#FFFFFF; --accent-soft:#D6EDEF;
+  --gold:#A8680F; --gold-soft:#F8EBD0;
+  --good:#1B7F46; --good-soft:#D9F0E2; --bad:#B3341F; --bad-soft:#F8DDD7;
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --nav-h:calc(62px + env(safe-area-inset-bottom,0px));
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1920; --surface:#15252E; --surface-2:#1C303A; --fg:#E4EDF1; --muted:#9DB0BB; --line:#26404D;
+    --accent:#4DC2CC; --accent-ink:#06242A; --accent-soft:#143B41;
+    --gold:#E3B15B; --gold-soft:#3A2F17;
+    --good:#5FCB8A; --good-soft:#15382A; --bad:#F08C78; --bad-soft:#40201A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1920; --surface:#15252E; --surface-2:#1C303A; --fg:#E4EDF1; --muted:#9DB0BB; --line:#26404D;
+  --accent:#4DC2CC; --accent-ink:#06242A; --accent-soft:#143B41;
+  --gold:#E3B15B; --gold-soft:#3A2F17;
+  --good:#5FCB8A; --good-soft:#15382A; --bad:#F08C78; --bad-soft:#40201A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:16px; line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:8px calc(var(--nav-h) + 20px);
+}
+body.noscroll{overflow:hidden}
+h1,h2,h3{font-family:var(--font-display); margin:0; line-height:1.15; text-wrap:balance; letter-spacing:-.01em}
+h1{font-size:28px;font-weight:700} h2{font-size:22px;font-weight:700} h3{font-size:17px;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:640px;margin:0 auto}
+.muted{color:var(--muted)} .small{font-size:13px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-s{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.wrap{flex-wrap:wrap}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px 14px}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px var(--font-display);letter-spacing:-.01em}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.chip svg{color:var(--gold)}
+.ic{display:inline-flex;width:22px;height:22px;flex:none}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel.warn{background:var(--gold-soft);border-color:var(--gold)}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.ghost{background:transparent}
+.btn.block{width:100%}
+.btn.working{background:var(--accent-soft);color:var(--fg);border-color:var(--accent)}
+.btn .sub{font-weight:400;font-size:12px;color:var(--muted)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;flex:none}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{resize:vertical;line-height:1.45}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field{min-width:0}
+.hello{max-width:18ch}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dot{height:36px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface-2)}
+.dot.on{background:var(--accent);color:var(--accent-ink)}
+.dot.today{outline:2px solid var(--accent);outline-offset:2px}
+.dot.future{opacity:.55}
+.big{font:700 44px/1 var(--font-display);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}
+.stats b{display:block;font:700 26px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.action{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.action .badge{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.action b{display:block}
+.item{display:block;width:100%;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.item h3{margin-bottom:4px}
+.item .pv{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700}
+.tag.ex{background:var(--gold-soft);color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.empty{text-align:left;color:var(--muted)}
+.aiout{padding:14px;border-radius:14px;background:var(--accent-soft);overflow-wrap:anywhere}
+.aiout.pending{color:var(--muted);font-style:italic}
+.aiout ul,.msg ul{margin:6px 0;padding-left:20px}
+.aiout p+p,.msg p+p{margin-top:8px}
+.body-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.fcard{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;width:100%;min-height:260px;padding:24px;border-radius:18px;border:1px solid var(--line);background:var(--surface);text-align:center;font:500 22px/1.35 var(--font-display);overflow-wrap:anywhere}
+.fcard.back{background:var(--gold-soft);border-color:var(--gold)}
+.fcard .lab{font:700 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);overflow-wrap:anywhere}
+.opt.good{background:var(--good-soft);border-color:var(--good)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opt .mk{flex:none;width:22px;font-weight:700}
+.msg{max-width:90%;padding:10px 14px;border-radius:16px;overflow-wrap:anywhere}
+.msg.user{margin-left:auto;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px;white-space:pre-wrap}
+.msg.ai{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.pending{color:var(--muted);font-style:italic}
+.composer{position:sticky;bottom:var(--nav-h);background:var(--bg);padding:10px 0 8px;display:flex;gap:8px;align-items:flex-end}
+.composer textarea{min-height:48px;max-height:140px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:6px max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+.nav-inner{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;margin:0 auto;gap:2px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;border:0;background:transparent;font-size:11px;font-weight:700;color:var(--muted);border-radius:12px}
+.tab[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.sheet-top{flex:none;display:flex;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.sheet-title{font:700 18px var(--font-display);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet-body>*{max-width:640px;margin-inline:auto;width:100%}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 12px);transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);padding:10px 16px;border-radius:12px;background:var(--fg);color:var(--bg);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:no-preference){
+  .fcard{transition:background .2s,border-color .2s}
+  .bar>i{transition:width .3s}
+}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <g fill="var(--accent)">
+          <ellipse cx="16" cy="13" rx="2.6" ry="9" transform="rotate(-62 16 22)"/>
+          <ellipse cx="16" cy="13" rx="2.6" ry="9" transform="rotate(-31 16 22)"/>
+          <ellipse cx="16" cy="13" rx="2.6" ry="9"/>
+          <ellipse cx="16" cy="13" rx="2.6" ry="9" transform="rotate(31 16 22)"/>
+          <ellipse cx="16" cy="13" rx="2.6" ry="9" transform="rotate(62 16 22)"/>
+        </g>
+        <rect x="14.8" y="21" width="2.4" height="8" rx="1.2" fill="var(--gold)"/>
+      </svg>
+      <span>Fianarana</span>
+    </div>
+    <div class="chip" id="streakChip" title="Jours de révision d'affilée"></div>
+  </header>
+  <main id="view"></main>
+</div>
+<nav class="nav" aria-label="Navigation principale"><div class="nav-inner" id="nav"></div></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Données de base ---------- */
+var KEY='fianarana.v1';
+var SUBJECTS=['Maths','Physique-Chimie','SVT','Histoire-Géo','Français','Malagasy','Anglais','Philosophie','Autre'];
+var SYS="Tu es Fianarana, un tuteur patient pour des élèves de Madagascar (programme malgache : CEPE, BEPC, baccalauréat). Réponds en français simple et clair, sauf si l'élève demande le malagasy ou une autre langue. Sois bref : l'élève lit sur un téléphone. Si tu n'es pas sûr d'un fait, dis-le au lieu de l'inventer.";
+var AI_OFF="L'assistant IA n'est pas disponible ici. Ouvre cette page depuis l'app Claude, connecté à ton compte.";
+var AI_WAIT="L'assistant IA se connecte. Réessaie dans un instant.";
+
+var S={seeded:false,notes:[],decks:[],days:[],points:0,exam:{name:'BEPC',date:''},quizzes:[],chat:[],chatNote:''};
+var storageOk=true;
+var view='home';
+var sample=null, aiReady=false;
+var quiz=null;
+var chatBusy=false, chatCtl=null, chatPartial='', chatError='', chatDraft='', streamEl=null;
+var noteFilter={q:'',subj:''};
+var sheet=null, toastTimer=null;
+
+/* ---------- Utilitaires ---------- */
+function $(s){return document.querySelector(s)}
+function pad(n){return String(n).padStart(2,'0')}
+function dateKey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fmtDate(ts){return new Date(ts).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
+function plural(n,a,b){return n+' '+(n>1?b:a)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function h(tag,props){
+  var el=document.createElement(tag), deferred=null;
+  if(props){
+    Object.keys(props).forEach(function(k){
+      var v=props[k];
+      if(v==null||v===false) return;
+      if(k==='class') el.className=v;
+      else if(k==='value') deferred=v;
+      else if(k.slice(0,2)==='on') el.addEventListener(k.slice(2).toLowerCase(),v);
+      else el.setAttribute(k,v===true?'':v);
+    });
+  }
+  for(var i=2;i<arguments.length;i++) add(el,arguments[i]);
+  if(deferred!==null) el.value=deferred;
+  return el;
+}
+function add(el,kid){
+  if(kid==null||kid===false) return;
+  if(Array.isArray(kid)){kid.forEach(function(k){add(el,k)});return}
+  el.append(kid.nodeType?kid:document.createTextNode(String(kid)));
+}
+
+var ICONS={
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  notes:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6"/>',
+  cards:'<rect x="3" y="8" width="13" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/>',
+  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>',
+  chat:'<path d="M4 5h16v11H10l-6 4z"/><path d="M9 10h6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  next:'<path d="M9 5l7 7-7 7"/>',
+  flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/>',
+  trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  send:'<path d="M4 12l16-8-6 16-3-7z"/>'
+};
+function icon(n){var s=h('span',{class:'ic','aria-hidden':'true'});s.innerHTML='<svg viewBox="0 0 24 24">'+(ICONS[n]||'')+'</svg>';return s}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inline(t){return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>')}
+function md(src){
+  var lines=esc(src).split('\n'), out='', inList=false;
+  lines.forEach(function(raw){
+    var l=raw.trim();
+    var li=l.match(/^[-*•]\s+(.*)/)||l.match(/^\d+[.)]\s+(.*)/);
+    if(li){ if(!inList){out+='<ul>';inList=true} out+='<li>'+inline(li[1])+'</li>'; return }
+    if(inList){out+='</ul>';inList=false}
+    if(!l) return;
+    var hd=l.match(/^#{1,4}\s+(.*)/);
+    out+= hd ? '<p><strong>'+inline(hd[1])+'</strong></p>' : '<p>'+inline(l)+'</p>';
+  });
+  if(inList) out+='</ul>';
+  return out;
+}
+
+function toast(msg){
+  var t=$('#toast'); t.textContent=msg; t.hidden=false;
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.hidden=true},3500);
+}
+
+/* ---------- Sauvegarde locale ---------- */
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){ var o=JSON.parse(raw); Object.keys(o).forEach(function(k){S[k]=o[k]}) }
+  }catch(e){ storageOk=false }
+  if(!S.seeded) seed();
+}
+function save(){
+  try{ localStorage.setItem(KEY,JSON.stringify(S)); storageOk=true }catch(e){ storageOk=false }
+}
+function seed(){
+  var now=Date.now();
+  S.notes=[
+    {id:'ex-hist',title:"L'indépendance de Madagascar",subject:'Histoire-Géo',created:now-3000,example:true,
+     body:"Madagascar devient une colonie française en 1896. Le soulèvement du 29 mars 1947 est réprimé.\n\nLa loi-cadre Defferre (1956) prépare l'autonomie. La République malgache est proclamée le 14 octobre 1958, au sein de la Communauté française.\n\nL'indépendance est proclamée le 26 juin 1960. Philibert Tsiranana devient le premier président. Le 26 juin est la fête nationale."},
+    {id:'ex-pyth',title:'Théorème de Pythagore',subject:'Maths',created:now-2000,example:true,
+     body:"Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.\n\nSi ABC est rectangle en A : BC² = AB² + AC².\nL'hypoténuse est le côté opposé à l'angle droit. C'est le plus long côté.\n\nExemple : AB = 3 cm et AC = 4 cm donnent BC² = 9 + 16 = 25, donc BC = 5 cm.\n\nRéciproque : si BC² = AB² + AC², alors le triangle est rectangle en A."},
+    {id:'ex-photo',title:'La photosynthèse',subject:'SVT',created:now-1000,example:true,
+     body:"La photosynthèse est la fabrication de matière organique (glucose) par les plantes vertes, à partir d'eau, de gaz carbonique (CO₂) et d'énergie lumineuse.\n\nElle a lieu dans les chloroplastes, grâce à la chlorophylle.\n\nÉquation : 6 CO₂ + 6 H₂O + lumière → C₆H₁₂O₆ + 6 O₂\n\nL'eau et les sels minéraux entrent par les racines. Le CO₂ entre par les stomates des feuilles. Le dioxygène est rejeté. Le glucose sert à la croissance ou est stocké sous forme d'amidon."}
+  ];
+  S.decks=[{id:'ex-deck',title:'Pythagore',example:true,created:now,noteId:'ex-pyth',cards:[
+    {q:'Que dit le théorème de Pythagore ?',a:"Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.",known:false},
+    {q:"Qu'est-ce que l'hypoténuse ?",a:"Le côté opposé à l'angle droit. C'est le plus long côté du triangle rectangle.",known:false},
+    {q:'AB = 3 cm et AC = 4 cm, triangle rectangle en A. Combien mesure BC ?',a:'BC² = 9 + 16 = 25, donc BC = 5 cm.',known:false},
+    {q:'À quoi sert la réciproque de Pythagore ?',a:"À prouver qu'un triangle est rectangle : si BC² = AB² + AC², alors il est rectangle en A.",known:false}
+  ]}];
+  S.seeded=true; save();
+}
+
+/* ---------- Série et points ---------- */
+function markStudy(){
+  var k=dateKey(new Date());
+  if(S.days.indexOf(k)<0){ S.days.push(k); S.days=S.days.slice(-400) }
+  save();
+}
+function addPoints(n){ S.points=(S.points||0)+n; save() }
+function streakCount(){
+  var set={}; S.days.forEach(function(k){set[k]=1});
+  var d=new Date(), n=0;
+  if(!set[dateKey(d)]) d.setDate(d.getDate()-1);
+  while(set[dateKey(d)]){ n++; d.setDate(d.getDate()-1) }
+  return n;
+}
+
+/* ---------- IA ---------- */
+function errCopy(e){
+  var c=e&&e.code;
+  if(c==='not_granted') return "Tu as refusé l'accès à Claude pour cette page. Recharge la page pour l'autoriser.";
+  if(c==='rate_limited') return "Limite d'utilisation atteinte. Réessaie dans quelques minutes.";
+  if(c==='session_expired') return "Ta session a expiré. Reconnecte-toi à Claude.";
+  if(c==='sampling_disabled') return "Claude n'est pas disponible pour ce compte.";
+  if(c==='refused') return "Claude ne peut pas répondre à cette demande. Reformule-la.";
+  if(c==='invalid_json'||c==='empty_completion') return "La réponse n'a pas pu être lue. Réessaie.";
+  if(c==='prompt_too_large') return "Le texte est trop long. Raccourcis-le.";
+  return "Problème de connexion. Réessaie.";
+}
+function aiBanner(){
+  if(!aiReady||sample) return null;
+  return h('div',{class:'panel warn small'},AI_OFF);
+}
+function aiGuard(){
+  if(!aiReady){toast(AI_WAIT);return false}
+  if(!sample){toast(AI_OFF);return false}
+  return true;
+}
+/* Bouton IA : un toucher lance, un second toucher annule. */
+function aiButton(label,runner,opt){
+  opt=opt||{};
+  var ctl=null;
+  var btn=h('button',{type:'button',class:opt.cls||'btn primary'});
+  function idle(){btn.replaceChildren(); if(opt.ic) btn.append(icon(opt.ic)); btn.append(label); btn.classList.remove('working')}
+  function work(){btn.replaceChildren('Génération… ',h('span',{class:'sub'},'toucher pour annuler')); btn.classList.add('working')}
+  idle();
+  btn.addEventListener('click',function(){
+    if(ctl){ctl.abort();return}
+    if(!aiGuard()) return;
+    ctl=new AbortController(); work();
+    Promise.resolve().then(function(){return runner(ctl.signal)})
+      .catch(function(e){ if(!e||e.code!=='cancelled') toast(errCopy(e)) })
+      .then(function(){ ctl=null; idle() });
+  });
+  return btn;
+}
+function streamTo(el,prompt,signal,opts){
+  el.hidden=false; el.classList.add('pending'); el.textContent='Réflexion…';
+  var o={signal:signal,onText:function(u){el.classList.remove('pending');el.innerHTML=md(u.text)}};
+  if(opts) Object.keys(opts).forEach(function(k){o[k]=opts[k]});
+  return sample(prompt,o).then(function(r){
+    el.classList.remove('pending'); el.innerHTML=md(r.text);
+    if(r.truncated) el.append(h('p',{class:'muted small'},'Réponse coupée. Demande un point précis pour la suite.'));
+    return r.text;
+  },function(e){
+    el.classList.remove('pending');
+    if(e&&e.text) el.innerHTML=md(e.text); else el.hidden=true;
+    throw e;
+  });
+}
+function noteText(n){return '«'+n.title+'» ('+n.subject+')\n\n'+n.body.slice(0,6000)}
+function cardsPrompt(text,n){
+  return SYS+"\n\nCrée "+n+" cartes mémoire (question courte au recto, réponse courte au verso) pour réviser ce contenu ou ce sujet :\n\n"+text.slice(0,6000)+"\n\nRéponds uniquement avec un tableau JSON, sans texte autour. Format : [{\"q\":\"question\",\"a\":\"réponse\"}]";
+}
+function quizPrompt(text,n){
+  return SYS+"\n\nCrée un quiz de "+n+" questions à choix multiples (4 propositions, une seule bonne) sur ce contenu ou ce sujet :\n\n"+text.slice(0,6000)+"\n\nRéponds uniquement avec un tableau JSON, sans texte autour. Format : [{\"q\":\"question\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":0,\"why\":\"explication en une phrase\"}] où \"answer\" est l'indice (0 à 3) de la bonne proposition.";
+}
+function genCards(prompt,signal){
+  return sample.json(prompt,{signal:signal,cache:false}).then(function(raw){
+    var arr=Array.isArray(raw)?raw:((raw&&raw.cards)||[]);
+    var cards=arr.filter(function(c){return c&&typeof c.q==='string'&&typeof c.a==='string'&&c.q.trim()&&c.a.trim()})
+      .slice(0,20).map(function(c){return {q:c.q.trim(),a:c.a.trim(),known:false}});
+    if(!cards.length) throw {code:'invalid_json'};
+    return cards;
+  });
+}
+function cleanQuiz(raw){
+  var arr=Array.isArray(raw)?raw:((raw&&raw.questions)||[]), out=[];
+  arr.forEach(function(q){
+    if(!q||typeof q.q!=='string'||!Array.isArray(q.options)||q.options.length<2) return;
+    var opts=q.options.slice(0,4).map(String), ans=Number(q.answer);
+    if(!Number.isInteger(ans)||ans<0||ans>=opts.length) return;
+    var correct=opts[ans], sh=shuffle(opts);
+    out.push({q:q.q.trim(),options:sh,answer:sh.indexOf(correct),why:typeof q.why==='string'?q.why.trim():''});
+  });
+  return out.slice(0,12);
+}
+function genQuiz(prompt,signal){
+  return sample.json(prompt,{signal:signal,cache:false}).then(function(raw){
+    var qs=cleanQuiz(raw);
+    if(!qs.length) throw {code:'invalid_json'};
+    return qs;
+  });
+}
+
+/* ---------- Feuilles plein écran ---------- */
+function openSheet(title,build){
+  closeSheet(true);
+  var body=h('div',{class:'sheet-body'});
+  var back=h('button',{type:'button',class:'iconbtn','aria-label':'Retour',onclick:function(){closeSheet()}},icon('back'));
+  var el=h('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':title},
+    h('div',{class:'sheet-top'},back,h('div',{class:'sheet-title'},title)),body);
+  var api={el:el,close:function(){closeSheet()},refresh:function(){body.replaceChildren(build(api))}};
+  document.body.append(el); document.body.classList.add('noscroll'); sheet=api; api.refresh();
+  return api;
+}
+function closeSheet(silent){
+  if(!sheet) return;
+  sheet.el.remove(); sheet=null; document.body.classList.remove('noscroll');
+  if(!silent) render();
+}
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sheet) closeSheet() });
+
+function confirmButton(label,confirmLabel,onConfirm){
+  var armed=false, timer=null;
+  var btn=h('button',{type:'button',class:'btn ghost'});
+  function paint(){btn.replaceChildren(icon('trash'),armed?confirmLabel:label); btn.className=armed?'btn danger':'btn ghost'}
+  paint();
+  btn.addEventListener('click',function(){
+    if(!armed){armed=true;paint();clearTimeout(timer);timer=setTimeout(function(){armed=false;paint()},4000);return}
+    clearTimeout(timer); onConfirm();
+  });
+  return btn;
+}
+
+/* ---------- Accueil ---------- */
+function renderHome(){
+  var week=h('div',{class:'week'});
+  var now=new Date(), todayK=dateKey(now), dow=(now.getDay()+6)%7;
+  var names=['L','M','M','J','V','S','D'], full=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+  for(var i=0;i<7;i++){
+    var d=new Date(now); d.setDate(now.getDate()-dow+i);
+    var k=dateKey(d), on=S.days.indexOf(k)>=0;
+    week.append(h('div',{class:'dot'+(on?' on':'')+(k===todayK?' today':'')+(i>dow?' future':''),title:full[i]+(on?' : révisé':''),'aria-label':full[i]+(on?' : révisé':'')},on?icon('check'):names[i]));
+  }
+  var st=streakCount();
+  var streak=h('div',{class:'panel stack'},
+    h('div',{class:'row between'},
+      h('div',null,h('div',{class:'big'},String(st)),h('div',{class:'muted small'},st>1?'jours de suite':'jour de suite')),
+      h('div',{style:'text-align:right'},h('div',{class:'big'},String(S.points||0)),h('div',{class:'muted small'},'points'))),
+    week);
+
+  var unknown=0; S.decks.forEach(function(d){d.cards.forEach(function(c){if(!c.known) unknown++})});
+  var stats=h('div',{class:'stats'},
+    h('div',null,h('b',null,String(S.notes.length)),h('span',{class:'muted small'},S.notes.length>1?'fiches':'fiche')),
+    h('div',null,h('b',null,String(unknown)),h('span',{class:'muted small'},'cartes à revoir')),
+    h('div',null,h('b',null,String(S.quizzes.length)),h('span',{class:'muted small'},S.quizzes.length>1?'quiz faits':'quiz fait')));
+
+  var acts=[
+    ['edit','Écrire une fiche','Tes notes de cours, rangées par matière',function(){openEditor()}],
+    ['cards','Créer des cartes mémoire','L\'IA les fabrique à partir d\'un sujet',function(){setView('cards');openNewDeck()}],
+    ['quiz','Lancer un quiz','Teste-toi sur une fiche ou un sujet',function(){setView('quiz')}],
+    ['chat','Poser une question au tuteur','Une explication, un exemple, un plan de révision',function(){setView('tutor')}]
+  ];
+  var list=h('div',{class:'stack-s'},acts.map(function(a){
+    return h('button',{type:'button',class:'action',onclick:a[3]},
+      h('span',{class:'badge'},icon(a[0])),h('span',{class:'grow'},h('b',null,a[1]),h('span',{class:'muted small'},a[2])),icon('next'));
+  }));
+
+  var recent=S.notes.slice().sort(function(a,b){return b.created-a.created}).slice(0,3);
+  var rec=h('div',{class:'stack-s'},h('h3',null,'Fiches récentes'),
+    recent.length?recent.map(noteItem):h('p',{class:'empty'},'Aucune fiche pour le moment.'));
+
+  return h('div',{class:'stack'},
+    h('div',{class:'stack-s'},h('h1',{class:'hello'},"On révise un peu aujourd'hui ?"),
+      h('p',{class:'muted'},'Fiches, cartes mémoire, quiz et un tuteur IA, au même endroit.')),
+    streak,stats,examPanel(),list,rec,aiBanner(),
+    h('p',{class:'muted small'},storageOk?'Tes fiches et ta progression sont enregistrées sur cet appareil.':'Sauvegarde indisponible dans ce mode : tes données seront perdues à la fermeture.'));
+}
+function examPanel(){
+  var sel=h('select',{id:'examName','aria-label':'Examen'},['CEPE','BEPC','Baccalauréat','Autre'].map(function(x){return h('option',{value:x},x)}));
+  sel.value=S.exam.name;
+  var date=h('input',{type:'date',id:'examDate',value:S.exam.date,'aria-label':"Date de l'examen"});
+  var out=h('p',null);
+  function upd(){
+    if(!S.exam.date){out.className='muted small';out.textContent="Choisis la date de ton examen pour voir le compte à rebours.";return}
+    var t=new Date(); t.setHours(0,0,0,0);
+    var n=Math.round((new Date(S.exam.date+'T00:00:00')-t)/86400000);
+    out.className='';
+    if(n>0) out.innerHTML='<strong style="font:700 26px var(--font-display)">'+n+'</strong> '+(n>1?'jours':'jour')+' avant le '+esc(S.exam.name)+'.';
+    else if(n===0) out.textContent="C'est aujourd'hui. Bon courage !";
+    else {out.className='muted small';out.textContent='Cette date est passée.'}
+  }
+  sel.addEventListener('change',function(){S.exam.name=sel.value;save();upd()});
+  date.addEventListener('change',function(){S.exam.date=date.value;save();upd()});
+  upd();
+  return h('div',{class:'panel stack-s'},h('h3',null,'Mon examen'),
+    h('div',{class:'row wrap'},h('div',{class:'field grow'},sel),h('div',{class:'field grow'},date)),out);
+}
+
+/* ---------- Fiches ---------- */
+function noteItem(n){
+  return h('button',{type:'button',class:'item',onclick:function(){openReader(n.id)}},
+    h('h3',null,n.title),
+    h('div',{class:'row wrap',style:'margin-bottom:6px'},h('span',{class:'tag'},n.subject),n.example?h('span',{class:'tag ex'},'Exemple'):null,h('span',{class:'muted small'},fmtDate(n.created))),
+    h('div',{class:'pv'},n.body));
+}
+function renderNotes(){
+  var list=h('div',{class:'stack-s'});
+  var chips=h('div',{class:'chips'});
+  function paintList(){
+    var q=noteFilter.q.trim().toLowerCase();
+    var arr=S.notes.filter(function(n){
+      return (!noteFilter.subj||n.subject===noteFilter.subj)&&(!q||(n.title+' '+n.body).toLowerCase().indexOf(q)>=0);
+    }).sort(function(a,b){return b.created-a.created});
+    list.replaceChildren();
+    if(!arr.length) list.append(h('p',{class:'empty'},S.notes.length?'Aucune fiche ne correspond.':'Pas encore de fiche. Appuie sur « Nouvelle » pour écrire la première.'));
+    arr.forEach(function(n){list.append(noteItem(n))});
+  }
+  function paintChips(){
+    chips.replaceChildren();
+    var subs=['']; SUBJECTS.forEach(function(s){ if(S.notes.some(function(n){return n.subject===s})) subs.push(s) });
+    subs.forEach(function(s){
+      chips.append(h('button',{type:'button','aria-pressed':String(noteFilter.subj===s),onclick:function(){noteFilter.subj=s;paintChips();paintList()}},s||'Toutes'));
+    });
+  }
+  var search=h('input',{type:'search',id:'noteSearch',placeholder:'Rechercher une fiche',value:noteFilter.q,'aria-label':'Rechercher une fiche'});
+  search.addEventListener('input',function(){noteFilter.q=search.value;paintList()});
+  paintChips(); paintList();
+  return h('div',{class:'stack'},
+    h('div',{class:'row between'},h('h2',null,'Mes fiches'),h('button',{type:'button',class:'btn primary',onclick:function(){openEditor()}},icon('plus'),'Nouvelle')),
+    search,chips,list);
+}
+function openReader(id){
+  openSheet('Fiche',function(){
+    var n=S.notes.find(function(x){return x.id===id});
+    if(!n) return h('p',null,'Fiche introuvable.');
+    var out=h('div',{class:'aiout',hidden:true,'aria-live':'polite'});
+    var bSum=aiButton('Résumer',function(sig){return streamTo(out,SYS+"\n\nRésume cette fiche de révision en 5 points clés au maximum, avec des phrases courtes.\n\n"+noteText(n),sig)},{cls:'btn',ic:'sparkle'});
+    var bExp=aiButton('Expliquer simplement',function(sig){return streamTo(out,SYS+"\n\nExplique ce cours très simplement, comme à un élève de 12 ans. Donne un exemple concret de la vie à Madagascar quand c'est pertinent.\n\n"+noteText(n),sig)},{cls:'btn',ic:'sparkle'});
+    var bCards=aiButton('Créer des cartes',function(sig){
+      return genCards(cardsPrompt(noteText(n),8),sig).then(function(cards){
+        createDeck(n.title,cards,n.id); closeSheet(true); setView('cards'); toast(plural(cards.length,'carte créée','cartes créées'));
+      });
+    },{cls:'btn',ic:'cards'});
+    var bQuiz=aiButton('Créer un quiz',function(sig){
+      return genQuiz(quizPrompt(noteText(n),5),sig).then(function(qs){
+        closeSheet(true); startQuiz(n.title,qs); setView('quiz');
+      });
+    },{cls:'btn',ic:'quiz'});
+    return h('div',{class:'stack'},
+      h('div',{class:'stack-s'},h('h2',null,n.title),
+        h('div',{class:'row wrap'},h('span',{class:'tag'},n.subject),n.example?h('span',{class:'tag ex'},'Exemple'):null,h('span',{class:'muted small'},fmtDate(n.created)))),
+      aiBanner(),
+      h('div',{class:'stack-s'},h('div',{class:'row wrap'},h('div',{class:'grow'},bSum),h('div',{class:'grow'},bExp)),
+        h('div',{class:'row wrap'},h('div',{class:'grow'},bCards),h('div',{class:'grow'},bQuiz))),
+      out,
+      h('div',{class:'body-text'},n.body),
+      h('div',{class:'row wrap'},
+        h('button',{type:'button',class:'btn',onclick:function(){openEditor(n.id)}},icon('edit'),'Modifier'),
+        confirmButton('Supprimer','Confirmer la suppression',function(){
+          S.notes=S.notes.filter(function(x){return x.id!==n.id}); if(S.chatNote===n.id) S.chatNote=''; save(); closeSheet(); toast('Fiche supprimée');
+        })));
+  });
+}
+function openEditor(id){
+  var n=id?S.notes.find(function(x){return x.id===id}):null;
+  openSheet(n?'Modifier la fiche':'Nouvelle fiche',function(){
+    var title=h('input',{id:'fTitle',type:'text',value:n?n.title:'',placeholder:'Ex. : Les fractions',maxlength:'120'});
+    var subj=h('select',{id:'fSubj'},SUBJECTS.map(function(s){return h('option',{value:s},s)})); subj.value=n?n.subject:'Maths';
+    var body=h('textarea',{id:'fBody',rows:'12',placeholder:'Écris ou colle ton cours ici…'}); body.value=n?n.body:'';
+    var gen=aiButton("Rédiger avec l'IA",function(sig){
+      if(!title.value.trim()){toast("Écris d'abord un titre.");return}
+      var p=SYS+"\n\nRédige une fiche de révision claire sur « "+title.value.trim()+" » (matière : "+subj.value+"), en 120 à 180 mots : une définition, les points clés en liste courte avec des tirets, un exemple. N'utilise ni gras ni symboles markdown."+(body.value.trim()?"\n\nVoici mes notes à compléter et corriger :\n"+body.value.slice(0,4000):"");
+      return sample(p,{signal:sig,cache:false,onText:function(u){body.value=u.text}}).then(function(r){body.value=r.text});
+    },{cls:'btn',ic:'sparkle'});
+    function doSave(){
+      var t=title.value.trim(), b=body.value.trim();
+      if(!t){toast('Donne un titre à ta fiche.');title.focus();return}
+      if(!b){toast('Ajoute un peu de contenu.');body.focus();return}
+      if(n){n.title=t;n.subject=subj.value;n.body=b;delete n.example}
+      else{S.notes.unshift({id:uid(),title:t,subject:subj.value,body:b,created:Date.now()});addPoints(10);markStudy()}
+      save(); closeSheet(true); setView('notes'); toast('Fiche enregistrée');
+    }
+    return h('div',{class:'stack'},
+      h('div',{class:'field'},h('label',{for:'fTitle'},'Titre'),title),
+      h('div',{class:'field'},h('label',{for:'fSubj'},'Matière'),subj),
+      h('div',{class:'field'},h('label',{for:'fBody'},'Contenu'),body),
+      aiBanner(),gen,
+      h('div',{class:'row'},h('button',{type:'button',class:'btn primary grow',onclick:doSave},'Enregistrer'),
+        h('button',{type:'button',class:'btn grow',onclick:function(){closeSheet()}},'Annuler')));
+  });
+}
+
+/* ---------- Cartes mémoire ---------- */
+function createDeck(title,cards,noteId){
+  var d={id:uid(),title:title,cards:cards,created:Date.now(),noteId:noteId||''};
+  S.decks.unshift(d); save(); return d;
+}
+function renderCards(){
+  var items=S.decks.map(function(d){
+    var known=d.cards.filter(function(c){return c.known}).length, tot=d.cards.length;
+    return h('button',{type:'button',class:'item',onclick:function(){openDeck(d.id)}},
+      h('div',{class:'row between'},h('h3',null,d.title),d.example?h('span',{class:'tag ex'},'Exemple'):null),
+      h('p',{class:'muted small',style:'margin:2px 0 8px'},plural(tot,'carte','cartes')+' · '+known+' sue'+(known>1?'s':'')),
+      h('div',{class:'bar'},h('i',{style:'width:'+(tot?Math.round(known/tot*100):0)+'%'})));
+  });
+  return h('div',{class:'stack'},
+    h('div',{class:'row between'},h('h2',null,'Cartes mémoire'),h('button',{type:'button',class:'btn primary',onclick:openNewDeck},icon('plus'),'Nouveau')),
+    items.length?h('div',{class:'stack-s'},items):h('p',{class:'empty'},"Aucun paquet. Crée-en un à partir d'un sujet ou d'une fiche."),
+    aiBanner());
+}
+function openNewDeck(){
+  openSheet('Nouveau paquet',function(){
+    var title=h('input',{id:'dTitle',type:'text',placeholder:'Ex. : Les volcans',maxlength:'80'});
+    var src=h('textarea',{id:'dSrc',rows:'6',placeholder:'Un sujet, ou colle un extrait de cours'});
+    var count=h('select',{id:'dCount'},[6,10,15].map(function(n){return h('option',{value:String(n)},n+' cartes')})); count.value='10';
+    var gen=aiButton("Générer avec l'IA",function(sig){
+      var t=title.value.trim(), s=src.value.trim();
+      if(!t&&!s){toast('Donne un titre ou un sujet.');return}
+      return genCards(cardsPrompt(s||t,Number(count.value)),sig).then(function(cards){
+        createDeck(t||s.slice(0,40),cards); closeSheet(true); setView('cards'); toast(plural(cards.length,'carte créée','cartes créées'));
+      });
+    },{ic:'sparkle'});
+    return h('div',{class:'stack'},
+      h('div',{class:'field'},h('label',{for:'dTitle'},'Titre du paquet'),title),
+      h('div',{class:'field'},h('label',{for:'dSrc'},'Sujet ou cours'),src),
+      h('div',{class:'field'},h('label',{for:'dCount'},'Nombre de cartes'),count),
+      aiBanner(),gen,
+      h('button',{type:'button',class:'btn',onclick:function(){
+        var t=title.value.trim(); if(!t){toast('Donne un titre au paquet.');title.focus();return}
+        var d=createDeck(t,[]); closeSheet(true); setView('cards'); openDeck(d.id);
+      }},'Créer un paquet vide'));
+  });
+}
+function openDeck(id){
+  var refocus=false;
+  openSheet('Paquet',function(sh){
+    var d=S.decks.find(function(x){return x.id===id});
+    if(!d) return h('p',null,'Paquet introuvable.');
+    var q=h('input',{id:'cQ',type:'text',placeholder:'Question',maxlength:'200'});
+    var a=h('input',{id:'cA',type:'text',placeholder:'Réponse',maxlength:'300'});
+    var known=d.cards.filter(function(c){return c.known}).length;
+    if(refocus){refocus=false;requestAnimationFrame(function(){q.focus()})}
+    return h('div',{class:'stack'},
+      h('div',{class:'stack-s'},h('h2',null,d.title),
+        h('p',{class:'muted small'},plural(d.cards.length,'carte','cartes')+' · '+known+' sue'+(known>1?'s':''))),
+      h('button',{type:'button',class:'btn primary block',disabled:d.cards.length?null:true,onclick:function(){startStudy(d)}},d.cards.length?'Étudier':'Ajoute une carte pour étudier'),
+      h('div',{class:'stack-s'},d.cards.map(function(c,i){
+        return h('div',{class:'panel row',style:'align-items:flex-start'},
+          h('div',{class:'grow'},h('b',null,c.q),h('p',{class:'muted small'},c.a)),
+          c.known?h('span',{class:'tag'},'sue'):null,
+          h('button',{type:'button',class:'iconbtn','aria-label':'Supprimer la carte',onclick:function(){d.cards.splice(i,1);save();sh.refresh()}},icon('x')));
+      })),
+      h('div',{class:'panel stack-s'},h('h3',null,'Ajouter une carte'),
+        h('div',{class:'field'},h('label',{for:'cQ'},'Question'),q),
+        h('div',{class:'field'},h('label',{for:'cA'},'Réponse'),a),
+        h('button',{type:'button',class:'btn',onclick:function(){
+          var qq=q.value.trim(), aa=a.value.trim();
+          if(!qq||!aa){toast('Écris la question et la réponse.');return}
+          d.cards.push({q:qq,a:aa,known:false}); save(); refocus=true; sh.refresh();
+        }},icon('plus'),'Ajouter')),
+      confirmButton('Supprimer le paquet','Confirmer la suppression',function(){
+        S.decks=S.decks.filter(function(x){return x.id!==d.id}); save(); closeSheet(); toast('Paquet supprimé');
+      }));
+  });
+}
+function startStudy(deck){
+  var idx=deck.cards.map(function(c,i){return i});
+  var todo=idx.filter(function(i){return !deck.cards[i].known});
+  var order=shuffle(todo.length?todo:idx), pos=0, flipped=false, got=0;
+  openSheet(deck.title,function(sh){
+    if(pos>=order.length){
+      return h('div',{class:'stack'},
+        h('h2',null,'Séance terminée'),
+        h('div',{class:'panel'},h('div',{class:'big'},got+'/'+order.length),h('p',{class:'muted'},'cartes sues pendant cette séance')),
+        h('button',{type:'button',class:'btn primary block',onclick:function(){closeSheet()}},'Terminer'),
+        h('button',{type:'button',class:'btn block',onclick:function(){startStudy(deck)}},'Recommencer'));
+    }
+    var c=deck.cards[order[pos]];
+    function answer(ok){
+      c.known=ok; if(ok){got++;addPoints(2)} save();
+      pos++; flipped=false;
+      if(pos>=order.length) markStudy();
+      sh.refresh();
+    }
+    return h('div',{class:'stack'},
+      h('div',{class:'stack-s'},h('div',{class:'row between small muted'},h('span',null,'Carte '+(pos+1)+' sur '+order.length),h('span',null,got+' sue'+(got>1?'s':''))),
+        h('div',{class:'bar'},h('i',{style:'width:'+Math.round(pos/order.length*100)+'%'}))),
+      h('button',{type:'button',class:'fcard'+(flipped?' back':''),'aria-label':flipped?'Réponse. Toucher pour revoir la question':'Question. Toucher pour voir la réponse',onclick:function(){flipped=!flipped;sh.refresh()}},
+        h('span',{class:'lab'},flipped?'Réponse':'Question'),flipped?c.a:c.q),
+      flipped
+        ?h('div',{class:'row'},
+            h('button',{type:'button',class:'btn grow',onclick:function(){answer(false)}},icon('x'),'À revoir'),
+            h('button',{type:'button',class:'btn primary grow',onclick:function(){answer(true)}},icon('check'),'Je sais'))
+        :h('p',{class:'muted small',style:'text-align:center'},'Touche la carte pour voir la réponse.'));
+  });
+}
+
+/* ---------- Quiz ---------- */
+var SAMPLE_QUIZ=[
+  {q:'Dans un triangle ABC rectangle en A, quelle égalité est vraie ?',options:['BC² = AB² + AC²','AB² = BC² + AC²','BC = AB + AC','BC² = AB² − AC²'],answer:0,why:"L'hypoténuse BC est opposée à l'angle droit : son carré est égal à la somme des carrés des deux autres côtés."},
+  {q:'Un triangle a des côtés de 6 cm, 8 cm et 10 cm. Est-il rectangle ?',options:['Oui, car 10² = 6² + 8²','Non, car 6 + 8 ≠ 10','Oui, car 6 × 8 = 48','Non, car 10² ≠ 6 + 8'],answer:0,why:"100 = 36 + 64. La réciproque du théorème de Pythagore s'applique."},
+  {q:'Dans un triangle rectangle, quel est le plus long côté ?',options:["Le côté adjacent à l'angle droit","L'hypoténuse",'Le plus petit côté','Cela dépend du triangle'],answer:1,why:"L'hypoténuse, opposée à l'angle droit, est toujours le plus long côté."}
+];
+function startQuiz(title,qs){
+  quiz={title:title,qs:cleanQuiz(qs),i:0,score:0,picked:null,done:false};
+}
+function renderQuiz(){
+  if(quiz) return quizRun();
+  var srcSel=h('select',{id:'qSrc'},h('option',{value:''},'Un sujet libre'),S.notes.map(function(n){return h('option',{value:n.id},n.title)}));
+  var topic=h('input',{id:'qTopic',type:'text',placeholder:'Ex. : Les fractions, Madagascar au XIXe siècle',maxlength:'120'});
+  var topicField=h('div',{class:'field'},h('label',{for:'qTopic'},'Sujet'),topic);
+  var count=h('select',{id:'qCount'},[5,8,10].map(function(n){return h('option',{value:String(n)},n+' questions')}));
+  srcSel.addEventListener('change',function(){topicField.hidden=!!srcSel.value});
+  var gen=aiButton('Générer le quiz',function(sig){
+    var n=S.notes.find(function(x){return x.id===srcSel.value});
+    var text=n?noteText(n):topic.value.trim();
+    if(!text){toast('Écris un sujet ou choisis une fiche.');topic.focus();return}
+    return genQuiz(quizPrompt(text,Number(count.value)),sig).then(function(qs){
+      startQuiz(n?n.title:topic.value.trim(),qs); render();
+    });
+  },{ic:'sparkle'});
+  var hist=S.quizzes.length?h('div',{class:'stack-s'},h('h3',null,'Derniers résultats'),S.quizzes.slice(0,5).map(function(r){
+    return h('div',{class:'panel row between'},h('div',{class:'grow'},h('b',null,r.title),h('div',{class:'muted small'},fmtDate(r.date))),h('b',{style:'font-variant-numeric:tabular-nums'},r.score+'/'+r.total));
+  })):null;
+  return h('div',{class:'stack'},
+    h('h2',null,'Quiz'),
+    h('div',{class:'panel stack'},
+      h('div',{class:'field'},h('label',{for:'qSrc'},'À partir de'),srcSel),
+      topicField,
+      h('div',{class:'field'},h('label',{for:'qCount'},'Nombre de questions'),count),
+      aiBanner(),gen),
+    h('button',{type:'button',class:'btn block',onclick:function(){startQuiz("Pythagore (exemple)",SAMPLE_QUIZ);render()}},"Essayer le quiz d'exemple (sans IA)"),
+    hist);
+}
+function quizRun(){
+  var total=quiz.qs.length;
+  if(quiz.done){
+    var ratio=quiz.score/total;
+    var msg=ratio>=.8?'Très bien, tu maîtrises.':ratio>=.5?'Bon début. Relis les explications et recommence.':"Pas de panique : relis ta fiche puis réessaie.";
+    return h('div',{class:'stack'},
+      h('h2',null,'Quiz terminé'),
+      h('div',{class:'panel stack-s'},h('div',{class:'big'},quiz.score+'/'+total),h('p',{class:'muted'},msg)),
+      h('button',{type:'button',class:'btn primary block',onclick:function(){startQuiz(quiz.title,quiz.qs);render()}},'Rejouer'),
+      h('button',{type:'button',class:'btn block',onclick:function(){quiz=null;render()}},'Nouveau quiz'));
+  }
+  var q=quiz.qs[quiz.i], picked=quiz.picked;
+  function pick(i){
+    if(quiz.picked!==null) return;
+    quiz.picked=i;
+    if(i===q.answer){quiz.score++;addPoints(5)}
+    render();
+  }
+  function next(){
+    quiz.i++; quiz.picked=null;
+    if(quiz.i>=total){
+      quiz.done=true;
+      S.quizzes.unshift({title:quiz.title,score:quiz.score,total:total,date:Date.now()}); S.quizzes=S.quizzes.slice(0,10);
+      markStudy(); save();
+    }
+    render(); window.scrollTo(0,0);
+  }
+  return h('div',{class:'stack'},
+    h('div',{class:'stack-s'},h('div',{class:'row between small muted'},h('span',null,'Question '+(quiz.i+1)+' sur '+total),h('button',{type:'button',class:'btn ghost',style:'min-height:32px;padding:0 10px',onclick:function(){quiz=null;render()}},'Quitter')),
+      h('div',{class:'bar'},h('i',{style:'width:'+Math.round(quiz.i/total*100)+'%'}))),
+    h('h2',null,q.q),
+    h('div',{class:'stack-s'},q.options.map(function(o,i){
+      var cls='opt', mk=String.fromCharCode(65+i);
+      if(picked!==null){ if(i===q.answer){cls+=' good';mk='✓'} else if(i===picked){cls+=' bad';mk='✗'} }
+      return h('button',{type:'button',class:cls,disabled:picked!==null?true:null,onclick:function(){pick(i)}},h('span',{class:'mk'},mk),h('span',null,o));
+    })),
+    picked!==null?h('div',{class:'stack-s'},
+      h('div',{class:'panel'},h('b',null,picked===q.answer?'Bonne réponse.':'Pas tout à fait.'),q.why?h('p',{class:'muted'},q.why):null),
+      h('button',{type:'button',class:'btn primary block',onclick:next},quiz.i+1>=total?'Voir mon score':'Question suivante')):null);
+}
+
+/* ---------- Tuteur IA ---------- */
+function chatContext(){
+  var n=S.notes.find(function(x){return x.id===S.chatNote});
+  return n?"\n\nL'élève travaille sur cette fiche. Appuie-toi dessus quand c'est utile :\n"+noteText(n):'';
+}
+function sendChat(text){
+  text=(text||'').trim();
+  if(!text||chatBusy) return;
+  if(!aiGuard()) return;
+  S.chat.push({role:'user',content:text}); S.chat=S.chat.slice(-24); chatDraft=''; chatError=''; chatPartial=''; save(); markStudy();
+  chatBusy=true; chatCtl=new AbortController(); render();
+  var turns=S.chat.slice(-12); while(turns.length&&turns[0].role!=='user') turns.shift();
+  var input=[{role:'user',content:SYS+chatContext()}].concat(turns);
+  sample(input,{cache:false,signal:chatCtl.signal,onText:function(u){chatPartial=u.text; if(streamEl){streamEl.classList.remove('pending');streamEl.innerHTML=md(u.text)}}})
+    .then(function(r){S.chat.push({role:'assistant',content:r.text})})
+    .catch(function(e){
+      if(e&&e.text) S.chat.push({role:'assistant',content:e.text});
+      if(!e||e.code!=='cancelled') chatError=errCopy(e);
+    })
+    .then(function(){chatBusy=false;chatCtl=null;chatPartial='';save();if(view==='tutor') render()});
+}
+function renderTutor(){
+  var msgs=h('div',{class:'stack-s'});
+  S.chat.forEach(function(m){
+    if(m.role==='user') msgs.append(h('div',{class:'msg user'},m.content));
+    else {var b=h('div',{class:'msg ai'});b.innerHTML=md(m.content);msgs.append(b)}
+  });
+  streamEl=null;
+  if(chatBusy){
+    streamEl=h('div',{class:'msg ai'+(chatPartial?'':' pending')});
+    if(chatPartial) streamEl.innerHTML=md(chatPartial); else streamEl.textContent='Réflexion…';
+    msgs.append(streamEl);
+  }
+  if(chatError) msgs.append(h('div',{class:'panel warn small',role:'alert'},chatError));
+  var ctx=h('select',{id:'chatNote','aria-label':'Fiche de référence'},h('option',{value:''},'Sans fiche'),S.notes.map(function(n){return h('option',{value:n.id},n.title)}));
+  ctx.value=S.chatNote;
+  ctx.addEventListener('change',function(){S.chatNote=ctx.value;save()});
+  var ta=h('textarea',{id:'chatInput',rows:'1',placeholder:'Pose ta question…','aria-label':'Ta question',value:chatDraft});
+  ta.addEventListener('input',function(){chatDraft=ta.value});
+  ta.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&!e.shiftKey&&window.matchMedia('(pointer:fine)').matches){e.preventDefault();sendChat(ta.value)}
+  });
+  var action=chatBusy
+    ?h('button',{type:'button',class:'iconbtn','aria-label':'Arrêter',style:'height:48px;width:48px',onclick:function(){if(chatCtl) chatCtl.abort()}},icon('stop'))
+    :h('button',{type:'button',class:'btn primary','aria-label':'Envoyer',style:'height:48px;width:48px;padding:0',onclick:function(){sendChat(ta.value)}},icon('send'));
+  var starters=["Explique-moi la photosynthèse simplement","Donne-moi un plan de révision pour le BEPC","Comment mieux retenir mes leçons ?","Corrige-moi : « 3² + 4² = 25, donc 5 ? »"];
+  var intro=S.chat.length||chatBusy?null:h('div',{class:'stack-s'},
+    h('p',{class:'muted'},"Je t'explique un cours, je te donne des exemples et je t'aide à t'organiser. Essaie :"),
+    starters.map(function(s){return h('button',{type:'button',class:'item',onclick:function(){sendChat(s)}},s)}));
+  if(S.chat.length||chatBusy) requestAnimationFrame(function(){window.scrollTo(0,document.body.scrollHeight)});
+  return h('div',{class:'stack'},
+    h('div',{class:'row between'},h('h2',null,'Tuteur IA'),
+      S.chat.length&&!chatBusy?h('button',{type:'button',class:'btn ghost',onclick:function(){S.chat=[];chatError='';save();render()}},'Effacer'):null),
+    h('div',{class:'field'},h('label',{for:'chatNote'},'Fiche de référence'),ctx),
+    aiBanner(),intro,msgs,
+    h('div',{class:'composer'},h('div',{class:'grow'},ta),action));
+}
+
+/* ---------- Navigation ---------- */
+var TABS=[['home','Accueil','home'],['notes','Fiches','notes'],['cards','Cartes','cards'],['quiz','Quiz','quiz'],['tutor','Tuteur','chat']];
+var VIEWS={home:renderHome,notes:renderNotes,cards:renderCards,quiz:renderQuiz,tutor:renderTutor};
+function buildNav(){
+  var nav=$('#nav'); nav.replaceChildren();
+  TABS.forEach(function(t){
+    nav.append(h('button',{type:'button',class:'tab','data-v':t[0],'aria-current':view===t[0]?'page':null,onclick:function(){setView(t[0])}},icon(t[2]),t[1]));
+  });
+}
+function setView(v){
+  view=v; buildNav(); render(); window.scrollTo(0,0);
+}
+function render(){
+  var chip=$('#streakChip'); chip.replaceChildren(icon('flame'),String(streakCount()));
+  var v=$('#view'); v.replaceChildren(VIEWS[view]());
+}
+
+/* ---------- Démarrage ---------- */
+load(); buildNav(); render();
+(function(){
+  var p;
+  try{ p=window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null) }catch(e){ p=Promise.resolve(null) }
+  Promise.resolve(p).catch(function(){return null}).then(function(s){
+    sample=s||null; aiReady=true; if(!sample) render();
+  });
+})();
+})();
+</script>
+
+</body></html>
